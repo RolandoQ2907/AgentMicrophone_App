@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>YouTube + Mic Ducking</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0f0f0f">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+
+<body>
+  <div id="app">
+    <main>
+      <!-- TAB VIDEO -->
+      <section id="videoTab" class="tab active">
+        <div class="search">
+          <input id="searchInput" placeholder="Buscar en YouTube">
+          <button id="btnSearch">Buscar</button>
+        </div>
+        <div class="btn-row">
+          <button id="btnShowPlaylists">Ver Listas</button>
+        </div>
+
+        <div id="playerContainer" style="display:none;">
+          <div class="video-player">
+            <div id="player"></div>
+          </div>
+          <div class="video-controls">
+            <button id="btnRewind">-15s</button>
+            <button id="btnForward">+15s</button>
+          </div>
+          <div class="video-info">
+            <h2 id="videoTitle"></h2>
+            <p id="videoMeta"></p>
+            <div class="video-actions">
+              <button id="btnAddPlaylist">+ Agregar a lista</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="results" class="cards"></div>
+        <button id="btnLoadMore" style="display:none; width:100%; padding:12px; margin-top:10px;">Cargar más
+          videos</button>
+      </section>
+
+      <!-- TAB MICRO -->
+      <section id="micTab" class="tab">
+        <div class="mic-section">
+          <h3>Volumen al hablar</h3>
+
+          <button id="micBtn" class="mic-btn">🎤</button>
+          <p id="micStatus">Micrófono inactivo</p>
+
+          <button id="btnSoundPanel">Panel de sonidos</button>
+          <div id="soundPanel">
+            <h4>Sonidos</h4>
+            <div class="sound-grid" id="soundGrid"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav>
+      <button id="navVideo" class="active">▶️<span>Video</span></button>
+      <button id="navMic">🎤<span>Microphone</span></button>
+    </nav>
+  </div>
+
+  <!-- MODALES -->
+  <div id="playlistModal" class="modal">
+    <div class="modal-content">
+      <h3>Mis Listas</h3>
+      <input id="newPlaylistName" placeholder="Nombre de nueva lista">
+      <button id="btnCreatePlaylist">Crear</button>
+      <div id="playlistList"></div>
+      <button onclick="closeModal('playlistModal')">Cerrar</button>
+    </div>
+  </div>
+
+  <div id="addToPlaylistModal" class="modal">
+    <div class="modal-content">
+      <h3>Agregar a lista</h3>
+      <div id="addToPlaylistList"></div>
+      <button onclick="closeModal('addToPlaylistModal')">Cancelar</button>
+    </div>
+  </div>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>

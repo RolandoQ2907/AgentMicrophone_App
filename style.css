@@ -1,0 +1,380 @@
+:root {
+  --bg: #0f0f0f;
+  --card: #1a1a1a;
+  --text: #fff;
+  --muted: #aaa;
+  --accent: #ff0000;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+  display: flex;
+  justify-content: center;
+}
+
+#app {
+  width: 100%;
+  max-width: 390px;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+main {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 70px;
+}
+
+.tab {
+  display: none;
+}
+
+.tab.active {
+  display: block;
+}
+
+nav {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  max-width: 390px;
+  height: 60px;
+  background: #181818;
+  display: flex;
+  border-top: 1px solid #222;
+}
+
+nav button {
+  flex: 1;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+nav button.active {
+  color: var(--text);
+}
+
+.search {
+  padding: 10px;
+  display: flex;
+  gap: 8px;
+}
+
+.search input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 20px;
+  border: none;
+  background: #222;
+  color: #fff;
+}
+
+.search button {
+  padding: 0 16px;
+  border: none;
+  border-radius: 20px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-row {
+  display: flex;
+  gap: 10px;
+  padding: 0 10px 10px;
+}
+
+.btn-row button {
+  flex: 1;
+  padding: 8px;
+  border-radius: 12px;
+  border: 1px solid #333;
+  background: var(--card);
+  color: #fff;
+  cursor: pointer;
+}
+
+.video-player {
+  position: relative;
+  background: #000;
+  aspect-ratio: 16/9;
+}
+
+#player {
+  width: 100%;
+  height: 100%;
+}
+
+.video-controls {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 10px;
+}
+
+.video-controls button {
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 1px solid #333;
+  background: var(--card);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.video-info {
+  padding: 12px;
+}
+
+.video-info h2 {
+  font-size: 16px;
+  margin: 0 0 6px;
+}
+
+.video-info p {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 10px;
+}
+
+.video-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.video-actions button {
+  flex: 1;
+  padding: 8px;
+  border-radius: 20px;
+  border: 1px solid #333;
+  background: var(--card);
+  color: #fff;
+  cursor: pointer;
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 10px;
+}
+
+.card {
+  display: flex;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.card img {
+  width: 120px;
+  border-radius: 8px;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}
+
+.card div h3 {
+  font-size: 14px;
+  margin: 0 0 4px;
+}
+
+.card div p {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, .8);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 10;
+}
+
+.modal.show {
+  display: flex;
+}
+
+.modal-content {
+  background: var(--card);
+  padding: 16px;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 340px;
+}
+
+.modal-content h3 {
+  margin-top: 0;
+}
+
+.modal-content input {
+  width: 90%;
+  padding: 8px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  border: 1px solid #333;
+  background: #222;
+  color: #fff;
+}
+
+.modal-content button {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  margin-top: 5px;
+}
+
+.list-item {
+  padding: 10px;
+  border: 1px solid #333;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.list-item span {
+  flex: 1;
+}
+
+.btn-delete-playlist {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.btn-delete-playlist:hover {
+  color: var(--accent);
+  background: rgba(255, 0, 0, .1);
+}
+
+.mic-section {
+  padding: 20px;
+  text-align: center;
+}
+
+.vol-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.vol-buttons button {
+  flex: 1;
+  padding: 12px;
+  border-radius: 12px;
+  border: 2px solid #333;
+  background: var(--card);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.vol-buttons button.active {
+  border-color: var(--accent);
+}
+
+.mic-btn {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: none;
+  background: #333;
+  font-size: 32px;
+  margin: 20px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.mic-btn.recording {
+  background: var(--accent);
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1)
+  }
+
+  50% {
+    transform: scale(1.1)
+  }
+
+  100% {
+    transform: scale(1)
+  }
+}
+
+#btnSoundPanel{
+  background-color: #ff0000;
+  color: white;
+  border: none;
+  border-radius: 10px;;
+  padding: 10px;
+}
+
+#soundPanel {
+  display: none;
+  margin-top: 20px;
+}
+
+#soundPanel.show {
+  display: block;
+}
+
+.sound-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+
+.sound-grid button {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #333;
+  background: var(--card);
+  color: #fff;
+  cursor: pointer;
+  transition: 
+    transform 0.3s ease,
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+.sound-grid button:hover {
+  transform: scale(1.1);
+  background: var(--muted);
+  color: var(--bg);
+  font-weight: bold;
+}
